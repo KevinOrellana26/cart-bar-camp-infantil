@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rojo: #c4121a;
+  --color-oro: #ffd100;
+  --color-linea: #777777;
+  --font-sans: Barlow, Arial, sans-serif;
+  --font-titulo: "Barlow Condensed", Impact, sans-serif;
+}

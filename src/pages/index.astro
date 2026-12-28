@@ -1,16 +1,99 @@
 ---
----
+import "../styles/global.css";
+import { bebidas, especiales, ingredientes, precioAlmuerzo, precioEspecial, snacks } from "../data/carta";
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+const eur = (n: number) => n.toFixed(2).replace(".", ",") + " €";
+
+// Clases que se repiten
+const pestana = "relative flex-1 max-w-[200px] cursor-pointer px-1 py-3 font-titulo text-xl font-bold aria-pressed:text-black";
+const h2 = "mt-8 flex items-center justify-between gap-3 bg-rojo px-3.5 py-3 font-titulo text-[2.1rem] leading-none font-extrabold";
+const precio = "bg-oro px-2.5 py-1 whitespace-nowrap text-black";
+const fila = "flex items-baseline gap-2 py-1.5";
+const puntos = "flex-1 border-b-2 border-dotted border-linea";
+---
+<!doctype html>
+<html lang="es" class="scheme-dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Carta · BAR CAMP DE L’INFANTIL</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap" />
+</head>
+<body class="bg-black font-sans text-[17px] leading-[1.4] text-white">
+  <header class="flex items-center justify-center gap-3.5 overflow-hidden px-4 py-3">
+    <button id="escudo" class="shrink-0 cursor-pointer rounded-full" aria-label="Girar el escudo"><img class="size-[84px]" alt="Escudo del bar" width="84" height="84" src="/logo.png" /></button>
+    <h1 class="font-titulo text-[clamp(1.8rem,8.5vw,3rem)] leading-none font-extrabold text-balance">BAR CAMP DE L’INFANTIL</h1>
+  </header>
+  <div class="franjas h-[18px] bg-[repeating-linear-gradient(90deg,var(--color-rojo)_0_28px,var(--color-oro)_28px_56px)]"></div>
+  <nav class="sticky top-0 z-10 flex justify-center border-b-[3px] border-white bg-black" aria-label="Secciones">
+    <div id="marca" class="absolute inset-y-0 left-0 w-0 bg-oro"></div>
+    <button class={pestana} data-s="almuerzos" aria-pressed="true"><span class="relative">Almuerzos</span></button>
+    <button class={pestana} data-s="picar" aria-pressed="false"><span class="relative">Para picar</span></button>
+    <button class={pestana} data-s="bebidas" aria-pressed="false"><span class="relative">Bebidas</span></button>
+  </nav>
+  <main class="mx-auto max-w-[620px] px-4.5 pt-2 pb-10">
+    <section id="almuerzos">
+      <h2 class={h2}>Almuerzos <b class={precio}>{eur(precioAlmuerzo)}</b></h2>
+      <p class="nota mt-3 mb-1.5 font-semibold">Elige hasta 3 ingredientes por bocadillo</p>
+      <ul class="columns-2 gap-x-5">{ingredientes.map((n) => <li class="break-inside-avoid border-b border-linea py-1.5">{n}</li>)}</ul>
+      <h2 class={h2}>Almuerzos especiales <b class={precio}>{eur(precioEspecial)}</b></h2>
+      <ul>{especiales.map((n) => <li class="border-b border-linea py-1.5 font-titulo text-2xl font-bold">{n}</li>)}</ul>
+    </section>
+    <section id="picar">
+      <h2 class={h2}>Para picar</h2>
+      <ul>{snacks.map(([n, p]) => <li class={fila}>{n}<i class={puntos}></i><b class="whitespace-nowrap">{eur(p)}</b></li>)}</ul>
+    </section>
+    <section id="bebidas">
+      <h2 class={h2}>Bebidas</h2>
+      {Object.entries(bebidas).map(([titulo, productos]) => (
+        <Fragment>
+          <h3 class="mt-6 mb-1.5 border-b-4 border-oro font-titulo text-[1.45rem] font-bold">{titulo}</h3>
+          <ul>{productos.map(([n, p]) => <li class={fila}>{n}<i class={puntos}></i><b class="whitespace-nowrap">{eur(p)}</b></li>)}</ul>
+        </Fragment>
+      ))}
+    </section>
+  </main>
+
+  <script>
+    import { animate } from "motion";
+
+    const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const anima = (...args: Parameters<typeof animate>) => { if (!quieto) animate(...args); };
+    const botones = [...document.querySelectorAll<HTMLButtonElement>("nav button")];
+    const marca = document.querySelector<HTMLElement>("#marca")!;
+    const escudo = document.querySelector<HTMLElement>("#escudo")!;
+
+    function mover(b: HTMLButtonElement, suave: boolean) {
+      animate(marca, { x: b.offsetLeft, width: b.offsetWidth },
+        suave && !quieto ? { type: "spring", stiffness: 380, damping: 30 } : { duration: 0 });
+    }
+
+    function entrar(sec: Element) {
+      sec.querySelectorAll("h2,h3,li,.nota").forEach((el, i) =>
+        anima(el, { opacity: [0, 1], x: [28, 0] }, { duration: 0.3, delay: Math.min(i * 0.025, 0.5) }));
+      sec.querySelectorAll("h2 b").forEach((el) =>
+        anima(el, { scale: [0, 1], rotate: [-12, 0] }, { type: "spring", delay: 0.25 }));
+    }
+
+    function ver(b: HTMLButtonElement, suave = true) {
+      botones.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      document.querySelectorAll<HTMLElement>("main section").forEach((s) => (s.hidden = s.id !== b.dataset.s));
+      mover(b, suave);
+      entrar(document.getElementById(b.dataset.s!)!);
+    }
+
+    botones.forEach((b) => (b.onclick = () => {
+      ver(b);
+      const y = document.querySelector(".franjas")!.getBoundingClientRect().bottom + scrollY;
+      if (scrollY > y) scrollTo(0, y);
+    }));
+    addEventListener("resize", () => mover(botones.find((x) => x.getAttribute("aria-pressed") === "true")!, false));
+
+    ver(botones[0]!, false);
+    anima(escudo, { y: [-180, 0], rotate: [-25, 0] }, { type: "spring", stiffness: 160, damping: 11 });
+    anima("h1", { opacity: [0, 1], scale: [1.4, 1] }, { duration: 0.45, delay: 0.25 });
+    anima(".franjas", { backgroundPositionX: ["-224px", "0px"] }, { duration: 1.1, ease: "easeOut" });
+    escudo.onclick = () => anima(escudo, { rotateY: [0, 360] }, { duration: 0.8 });
+  </script>
+</body>
 </html>
