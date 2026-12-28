@@ -13,19 +13,8 @@
     "generate-types": "cf workers types"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^15.0.0",
-    "@astrojs/react": "^7.1.11",
-    "@better-auth/drizzle-adapter": "^1.7.32",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
     "astro": "^7.5.2",
-    "better-auth": "^1.7.32",
     "cf": "^1.4.0",
-    "drizzle-orm": "^0.45.4",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
-  "devDependencies": {
-    "drizzle-kit": "^0.31.11"
+    "motion": "^15.0.3"
   }
 }
