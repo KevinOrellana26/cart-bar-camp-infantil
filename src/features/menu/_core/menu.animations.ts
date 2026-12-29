@@ -6,8 +6,9 @@ const botones = [...document.querySelectorAll<HTMLButtonElement>("nav button")];
 const marca = document.querySelector<HTMLElement>("#marca")!;
 const escudo = document.querySelector<HTMLElement>("#escudo")!;
 
+// En % y sin medir el DOM: en iOS este script puede ejecutarse antes de que cargue el CSS.
 function mover(b: HTMLButtonElement, suave: boolean) {
-  animate(marca, { x: b.offsetLeft, width: b.offsetWidth },
+  animate(marca, { x: `${botones.indexOf(b) * 100}%` },
     suave && !quieto ? { type: "spring", stiffness: 380, damping: 30 } : { duration: 0 });
 }
 
@@ -30,7 +31,6 @@ botones.forEach((b) => (b.onclick = () => {
   const y = document.querySelector(".franjas")!.getBoundingClientRect().bottom + scrollY;
   if (scrollY > y) scrollTo(0, y);
 }));
-addEventListener("resize", () => mover(botones.find((x) => x.getAttribute("aria-pressed") === "true")!, false));
 
 ver(botones[0]!, false);
 anima(escudo, { y: [-180, 0], rotate: [-25, 0] }, { type: "spring", stiffness: 160, damping: 11 });
