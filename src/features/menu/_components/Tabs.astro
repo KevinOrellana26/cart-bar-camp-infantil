@@ -1,0 +1,19 @@
+---
+const tabs = [
+  { id: "almuerzos", label: "Almuerzos" },
+  { id: "picar", label: "Para picar" },
+  { id: "bebidas", label: "Bebidas" },
+];
+---
+<nav class="sticky top-0 z-10 flex justify-center border-b-[3px] border-white bg-black" aria-label="Secciones">
+  <div id="marca" class="absolute inset-y-0 left-0 w-0 bg-oro"></div>
+  {tabs.map(({ id, label }, index) => (
+    <button
+      class="relative max-w-[200px] flex-1 cursor-pointer px-1 py-3 font-titulo text-xl font-bold aria-pressed:text-black"
+      data-s={id}
+      aria-pressed={index === 0 ? "true" : "false"}
+    >
+      <span class="relative">{label}</span>
+    </button>
+  ))}
+</nav>

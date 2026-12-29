@@ -1,0 +1,18 @@
+---
+import DrinkSection from "./DrinkSection.astro";
+import Header from "./Header.astro";
+import LunchSection from "./LunchSection.astro";
+import SnackSection from "./SnackSection.astro";
+import Tabs from "./Tabs.astro";
+---
+<Header />
+<Tabs />
+<main class="mx-auto max-w-[620px] px-4.5 pt-2 pb-10">
+  <LunchSection />
+  <SnackSection />
+  <DrinkSection />
+</main>
+
+<script>
+  import "../_core/menu.animations";
+</script>

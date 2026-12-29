@@ -1,0 +1,14 @@
+---
+import { bebidas } from "../_core/menu.data";
+import PriceList from "./PriceList.astro";
+import SectionTitle from "./SectionTitle.astro";
+---
+<section id="bebidas">
+  <SectionTitle title="Bebidas" />
+  {Object.entries(bebidas).map(([title, products]) => (
+    <Fragment>
+      <h3 class="mt-6 mb-1.5 border-b-4 border-oro font-titulo text-[1.45rem] font-bold">{title}</h3>
+      <PriceList products={products} />
+    </Fragment>
+  ))}
+</section>

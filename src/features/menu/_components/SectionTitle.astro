@@ -1,0 +1,13 @@
+---
+import { formatPrice } from "../_core/menu.utils";
+
+interface Props {
+  title: string;
+  price?: number;
+}
+const { title, price } = Astro.props;
+---
+<h2 class="mt-8 flex items-center justify-between gap-3 bg-rojo px-3.5 py-3 font-titulo text-[2.1rem] leading-none font-extrabold">
+  {title}
+  {price !== undefined && <b class="bg-oro px-2.5 py-1 whitespace-nowrap text-black">{formatPrice(price)}</b>}
+</h2>

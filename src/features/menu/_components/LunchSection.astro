@@ -1,0 +1,16 @@
+---
+import { especiales, ingredientes, precioAlmuerzo, precioEspecial } from "../_core/menu.data";
+import SectionTitle from "./SectionTitle.astro";
+---
+<section id="almuerzos">
+  <SectionTitle title="Almuerzos" price={precioAlmuerzo} />
+  <p class="nota mt-3 mb-1.5 font-semibold">Elige hasta 3 ingredientes por bocadillo</p>
+  <ul class="columns-2 gap-x-5">
+    {ingredientes.map((name) => <li class="break-inside-avoid border-b border-linea py-1.5">{name}</li>)}
+  </ul>
+
+  <SectionTitle title="Almuerzos especiales" price={precioEspecial} />
+  <ul>
+    {especiales.map((name) => <li class="border-b border-linea py-1.5 font-titulo text-2xl font-bold">{name}</li>)}
+  </ul>
+</section>

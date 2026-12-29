@@ -1,0 +1,9 @@
+---
+import { snacks } from "../_core/menu.data";
+import PriceList from "./PriceList.astro";
+import SectionTitle from "./SectionTitle.astro";
+---
+<section id="picar">
+  <SectionTitle title="Para picar" />
+  <PriceList products={snacks} />
+</section>
